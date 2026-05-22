@@ -1,0 +1,255 @@
+/* ===== PALETTE MÉDICALE =====
+   Blanc clinique    #FFFFFF
+   Gris neutre       #F5F7FA
+   Bleu médical      #0077B6   (header, bouton principal)
+   Bleu ciel         #00B4D8   (focus, accents)
+   Vert santé        #2D9B5A   (normale)
+   Jaune vigilance   #E8A020   (surpoids)
+   Rouge alerte      #C0392B   (obésité)
+   Bleu clair maigreur #1E88E5
+   Texte sombre      #1A2639
+   Texte sec         #5A6475
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #F5F7FA;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1A2639;
+}
+
+/* ── HEADER ── */
+.ui-header {
+    background: linear-gradient(135deg, #0077B6, #005F8E) !important;
+    border: none !important;
+    padding: 16px 0 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+}
+
+.ui-header h1 {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+    font-size: 1.25em !important;
+    letter-spacing: 0.5px;
+    margin: 0 auto !important;
+    text-align: center !important;
+    width: 100% !important;
+    float: none !important;
+}
+
+.ui-content { padding: 20px 16px !important; }
+
+/* ── CARTE FORMULAIRE ── */
+.form-box {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,119,182,0.08);
+    border-top: 4px solid #0077B6;
+}
+
+.form-box label {
+    display: block;
+    margin: 4px 0 6px;
+    color: #1A2639;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.form-box input {
+    width: 100%;
+    border: 1.5px solid #C9D4E0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 1em;
+    background: #F8FAFC;
+    outline: none;
+    margin-bottom: 14px;
+    color: #1A2639;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.form-box input:focus {
+    border-color: #00B4D8;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(0,180,216,0.15);
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+#calcBtn, #resetBtn {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 0.97em;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+#calcBtn {
+    background: #0077B6;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0,119,182,0.35);
+}
+#calcBtn:active { background: #005F8E; transform: scale(0.97); }
+
+#resetBtn {
+    background: #EEF2F7;
+    color: #5A6475;
+    border: 1.5px solid #C9D4E0;
+}
+#resetBtn:active { background: #DDE4EE; transform: scale(0.97); }
+
+/* ── RÉSULTAT ── */
+.result-box {
+    background: #FFFFFF;
+    padding: 22px 18px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    border-left: 6px solid #0077B6;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.result-box.hidden { display: none; }
+
+.result-label {
+    color: #5A6475;
+    font-size: 0.78em;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.imc-value {
+    font-size: 3.2em;
+    font-weight: 800;
+    color: #1A2639;
+    margin: 0;
+    line-height: 1;
+}
+
+.imc-category {
+    margin: 8px 0 0;
+    color: #5A6475;
+    font-weight: 700;
+    font-size: 1.05em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Message d'encouragement */
+.imc-message {
+    margin: 10px 16px 0;
+    color: #1A2639;
+    font-size: 0.9em;
+    font-style: italic;
+    line-height: 1.45;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.55);
+}
+
+/* ── COULEURS PAR CATÉGORIE ── */
+/* Maigreur – bleu clinique */
+.result-box.under {
+    border-left-color: #1E88E5;
+    background: linear-gradient(135deg, #E8F4FD, #F0F9FF);
+}
+.result-box.under .imc-value    { color: #1565C0; }
+.result-box.under .imc-category { color: #1E88E5; }
+.result-box.under .imc-message  { background: rgba(30,136,229,0.08); }
+
+/* Normale – vert santé */
+.result-box.normal {
+    border-left-color: #2D9B5A;
+    background: linear-gradient(135deg, #E8F6EE, #F0FBF4);
+}
+.result-box.normal .imc-value    { color: #1B6B3A; }
+.result-box.normal .imc-category { color: #2D9B5A; }
+.result-box.normal .imc-message  { background: rgba(45,155,90,0.08); }
+
+/* Surpoids – ambre vigilance */
+.result-box.over {
+    border-left-color: #E8A020;
+    background: linear-gradient(135deg, #FEF4E0, #FFF8EC);
+}
+.result-box.over .imc-value    { color: #B36A00; }
+.result-box.over .imc-category { color: #C47D00; }
+.result-box.over .imc-message  { background: rgba(232,160,32,0.09); }
+
+/* Obésité – rouge alerte */
+.result-box.obese {
+    border-left-color: #C0392B;
+    background: linear-gradient(135deg, #FDECEB, #FFF2F1);
+}
+.result-box.obese .imc-value    { color: #922B21; }
+.result-box.obese .imc-category { color: #C0392B; }
+.result-box.obese .imc-message  { background: rgba(192,57,43,0.08); }
+
+/* Invalide */
+.result-box.invalid {
+    border-left-color: #9BA8B5;
+    background: #F5F7FA;
+}
+
+/* ── TABLEAU DES CATÉGORIES ── */
+.info-box {
+    background: #FFFFFF;
+    padding: 16px 18px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-top: 4px solid #00B4D8;
+}
+
+.info-title {
+    margin: 0 0 10px;
+    font-weight: 700;
+    color: #0077B6;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.info-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-box li {
+    padding: 6px 0;
+    color: #5A6475;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #F0F4F8;
+}
+.info-box li:last-child { border-bottom: none; }
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.dot.under  { background: #1E88E5; }
+.dot.normal { background: #2D9B5A; }
+.dot.over   { background: #E8A020; }
+.dot.obese  { background: #C0392B; }

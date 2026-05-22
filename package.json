@@ -1,0 +1,23 @@
+{
+  "name": "org.devmobile.imccalculator",
+  "displayName": "IMC Calculator",
+  "version": "1.0.0",
+  "description": "Une application simple pour calculer son Indice de Masse Corporelle.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Dev Mobile",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "cordova-android": "^15.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}
